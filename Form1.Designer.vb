@@ -29,6 +29,7 @@ Partial Class Form1
         '
         'MenuStrip1
         '
+        Me.MenuStrip1.BackColor = System.Drawing.SystemColors.ActiveCaption
         Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.KeuanganSekolahToolStripMenuItem})
         Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip1.Name = "MenuStrip1"
@@ -38,6 +39,7 @@ Partial Class Form1
         '
         'KeuanganSekolahToolStripMenuItem
         '
+        Me.KeuanganSekolahToolStripMenuItem.BackColor = System.Drawing.SystemColors.ActiveCaption
         Me.KeuanganSekolahToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI", 36.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.KeuanganSekolahToolStripMenuItem.Name = "KeuanganSekolahToolStripMenuItem"
         Me.KeuanganSekolahToolStripMenuItem.Size = New System.Drawing.Size(428, 69)
