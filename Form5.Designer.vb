@@ -28,6 +28,7 @@ Partial Class Form5
         Me.BBSetelahPenutupanToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.NeracaSaldoSthPenutupanToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.JurnalPembalikToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
+        Me.DwasdwaToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.MenuStrip1.SuspendLayout()
         Me.SuspendLayout()
         '
@@ -42,7 +43,7 @@ Partial Class Form5
         '
         'TahapPenutupToolStripMenuItem
         '
-        Me.TahapPenutupToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.JurnalPenutupToolStripMenuItem, Me.BBSetelahPenutupanToolStripMenuItem, Me.NeracaSaldoSthPenutupanToolStripMenuItem, Me.JurnalPembalikToolStripMenuItem})
+        Me.TahapPenutupToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.JurnalPenutupToolStripMenuItem, Me.BBSetelahPenutupanToolStripMenuItem, Me.NeracaSaldoSthPenutupanToolStripMenuItem, Me.JurnalPembalikToolStripMenuItem, Me.DwasdwaToolStripMenuItem})
         Me.TahapPenutupToolStripMenuItem.Name = "TahapPenutupToolStripMenuItem"
         Me.TahapPenutupToolStripMenuItem.Size = New System.Drawing.Size(99, 20)
         Me.TahapPenutupToolStripMenuItem.Text = "Tahap Penutup"
@@ -71,6 +72,12 @@ Partial Class Form5
         Me.JurnalPembalikToolStripMenuItem.Size = New System.Drawing.Size(226, 22)
         Me.JurnalPembalikToolStripMenuItem.Text = "Jurnal Pembalik"
         '
+        'DwasdwaToolStripMenuItem
+        '
+        Me.DwasdwaToolStripMenuItem.Name = "DwasdwaToolStripMenuItem"
+        Me.DwasdwaToolStripMenuItem.Size = New System.Drawing.Size(226, 22)
+        Me.DwasdwaToolStripMenuItem.Text = "dwasdwa"
+        '
         'Form5
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
@@ -93,4 +100,5 @@ Partial Class Form5
     Friend WithEvents BBSetelahPenutupanToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents NeracaSaldoSthPenutupanToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents JurnalPembalikToolStripMenuItem As ToolStripMenuItem
+    Friend WithEvents DwasdwaToolStripMenuItem As ToolStripMenuItem
 End Class
