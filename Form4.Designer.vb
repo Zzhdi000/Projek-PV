@@ -51,25 +51,25 @@ Partial Class Form4
         'LabaRugiToolStripMenuItem
         '
         Me.LabaRugiToolStripMenuItem.Name = "LabaRugiToolStripMenuItem"
-        Me.LabaRugiToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.LabaRugiToolStripMenuItem.Size = New System.Drawing.Size(168, 22)
         Me.LabaRugiToolStripMenuItem.Text = "Laba-Rugi"
         '
         'PerubahanModalToolStripMenuItem
         '
         Me.PerubahanModalToolStripMenuItem.Name = "PerubahanModalToolStripMenuItem"
-        Me.PerubahanModalToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.PerubahanModalToolStripMenuItem.Size = New System.Drawing.Size(168, 22)
         Me.PerubahanModalToolStripMenuItem.Text = "Perubahan Modal"
         '
         'NeracaToolStripMenuItem
         '
         Me.NeracaToolStripMenuItem.Name = "NeracaToolStripMenuItem"
-        Me.NeracaToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.NeracaToolStripMenuItem.Size = New System.Drawing.Size(168, 22)
         Me.NeracaToolStripMenuItem.Text = "Neraca"
         '
         'DebToolStripMenuItem
         '
         Me.DebToolStripMenuItem.Name = "DebToolStripMenuItem"
-        Me.DebToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.DebToolStripMenuItem.Size = New System.Drawing.Size(168, 22)
         Me.DebToolStripMenuItem.Text = "Debit-Kredit"
         '
         'Form4

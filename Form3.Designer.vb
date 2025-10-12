@@ -45,31 +45,31 @@ Partial Class Form3
         '
         Me.LaporanKeuanganToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.NeracaSaldoToolStripMenuItem, Me.JurnalPenyesuaianToolStripMenuItem, Me.KertasKerjaToolStripMenuItem, Me.NeracaSaldoToolStripMenuItem1})
         Me.LaporanKeuanganToolStripMenuItem.Name = "LaporanKeuanganToolStripMenuItem"
-        Me.LaporanKeuanganToolStripMenuItem.Size = New System.Drawing.Size(132, 20)
+        Me.LaporanKeuanganToolStripMenuItem.Size = New System.Drawing.Size(131, 20)
         Me.LaporanKeuanganToolStripMenuItem.Text = "Tahap Pengikhtisaran"
         '
         'NeracaSaldoToolStripMenuItem
         '
         Me.NeracaSaldoToolStripMenuItem.Name = "NeracaSaldoToolStripMenuItem"
-        Me.NeracaSaldoToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.NeracaSaldoToolStripMenuItem.Size = New System.Drawing.Size(174, 22)
         Me.NeracaSaldoToolStripMenuItem.Text = "Neraca Saldo"
         '
         'JurnalPenyesuaianToolStripMenuItem
         '
         Me.JurnalPenyesuaianToolStripMenuItem.Name = "JurnalPenyesuaianToolStripMenuItem"
-        Me.JurnalPenyesuaianToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.JurnalPenyesuaianToolStripMenuItem.Size = New System.Drawing.Size(174, 22)
         Me.JurnalPenyesuaianToolStripMenuItem.Text = "Jurnal Penyesuaian"
         '
         'KertasKerjaToolStripMenuItem
         '
         Me.KertasKerjaToolStripMenuItem.Name = "KertasKerjaToolStripMenuItem"
-        Me.KertasKerjaToolStripMenuItem.Size = New System.Drawing.Size(180, 22)
+        Me.KertasKerjaToolStripMenuItem.Size = New System.Drawing.Size(174, 22)
         Me.KertasKerjaToolStripMenuItem.Text = "Kertas Kerja"
         '
         'NeracaSaldoToolStripMenuItem1
         '
         Me.NeracaSaldoToolStripMenuItem1.Name = "NeracaSaldoToolStripMenuItem1"
-        Me.NeracaSaldoToolStripMenuItem1.Size = New System.Drawing.Size(180, 22)
+        Me.NeracaSaldoToolStripMenuItem1.Size = New System.Drawing.Size(174, 22)
         Me.NeracaSaldoToolStripMenuItem1.Text = "Neraca Saldo"
         '
         'Form3

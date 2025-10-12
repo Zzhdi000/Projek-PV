@@ -33,23 +33,23 @@ Partial Class Form1
         Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.KeuanganSekolahToolStripMenuItem})
         Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip1.Name = "MenuStrip1"
-        Me.MenuStrip1.Size = New System.Drawing.Size(800, 73)
+        Me.MenuStrip1.Size = New System.Drawing.Size(784, 45)
         Me.MenuStrip1.TabIndex = 0
         Me.MenuStrip1.Text = "MenuStrip1"
         '
         'KeuanganSekolahToolStripMenuItem
         '
         Me.KeuanganSekolahToolStripMenuItem.BackColor = System.Drawing.SystemColors.ActiveCaption
-        Me.KeuanganSekolahToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI", 36.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.KeuanganSekolahToolStripMenuItem.Font = New System.Drawing.Font("Segoe UI", 20.0!)
         Me.KeuanganSekolahToolStripMenuItem.Name = "KeuanganSekolahToolStripMenuItem"
-        Me.KeuanganSekolahToolStripMenuItem.Size = New System.Drawing.Size(428, 69)
+        Me.KeuanganSekolahToolStripMenuItem.Size = New System.Drawing.Size(248, 41)
         Me.KeuanganSekolahToolStripMenuItem.Text = "Keuangan Sekolah"
         '
         'Form1
         '
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
-        Me.ClientSize = New System.Drawing.Size(800, 450)
+        Me.ClientSize = New System.Drawing.Size(784, 461)
         Me.Controls.Add(Me.MenuStrip1)
         Me.IsMdiContainer = True
         Me.MainMenuStrip = Me.MenuStrip1

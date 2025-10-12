@@ -46,7 +46,7 @@ Partial Class Form5
         '
         Me.TahapPenutupToolStripMenuItem.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.JurnalPenutupToolStripMenuItem, Me.BBSetelahPenutupanToolStripMenuItem, Me.NeracaSaldoSthPenutupanToolStripMenuItem, Me.JurnalPembalikToolStripMenuItem, Me.DwasdwaToolStripMenuItem})
         Me.TahapPenutupToolStripMenuItem.Name = "TahapPenutupToolStripMenuItem"
-        Me.TahapPenutupToolStripMenuItem.Size = New System.Drawing.Size(99, 20)
+        Me.TahapPenutupToolStripMenuItem.Size = New System.Drawing.Size(98, 20)
         Me.TahapPenutupToolStripMenuItem.Text = "Tahap Penutup"
         '
         'JurnalPenutupToolStripMenuItem
