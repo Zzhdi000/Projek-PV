@@ -130,10 +130,12 @@ Partial Class Dashboard
         Me.Guna2Button6.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
         Me.Guna2Button6.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
         Me.Guna2Button6.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.Guna2Button6.FillColor = System.Drawing.Color.FromArgb(CType(CType(192, Byte), Integer), CType(CType(192, Byte), Integer), CType(CType(255, Byte), Integer))
         Me.Guna2Button6.Font = New System.Drawing.Font("Segoe UI", 9.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Guna2Button6.ForeColor = System.Drawing.Color.White
+        Me.Guna2Button6.ForeColor = System.Drawing.Color.Black
         Me.Guna2Button6.Location = New System.Drawing.Point(62, 416)
         Me.Guna2Button6.Name = "Guna2Button6"
+        Me.Guna2Button6.PressedColor = System.Drawing.Color.Transparent
         Me.Guna2Button6.Size = New System.Drawing.Size(99, 25)
         Me.Guna2Button6.TabIndex = 6
         Me.Guna2Button6.Text = "Keluar"
@@ -143,6 +145,7 @@ Partial Class Dashboard
         Me.AutoScaleDimensions = New System.Drawing.SizeF(6.0!, 13.0!)
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font
         Me.ClientSize = New System.Drawing.Size(784, 461)
+        Me.ControlBox = False
         Me.Controls.Add(Me.Guna2Button6)
         Me.Controls.Add(Me.Guna2Button5)
         Me.Controls.Add(Me.Guna2Button4)
@@ -150,6 +153,8 @@ Partial Class Dashboard
         Me.Controls.Add(Me.Guna2Button2)
         Me.Controls.Add(Me.Guna2Button1)
         Me.Controls.Add(Me.PictureBox1)
+        Me.MaximizeBox = False
+        Me.MinimizeBox = False
         Me.Name = "Dashboard"
         Me.Text = "Dashboard"
         CType(Me.PictureBox1, System.ComponentModel.ISupportInitialize).EndInit()
