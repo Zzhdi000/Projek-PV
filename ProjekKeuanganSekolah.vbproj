@@ -59,6 +59,7 @@
     <Reference Include="System.Management" />
     <Reference Include="System.Web" />
     <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Windows.Forms.DataVisualization" />
     <Reference Include="System.Xml" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -79,17 +80,23 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Form1.vb">
+    <Compile Include="File Pencatatan\AnTran.Designer.vb">
+      <DependentUpon>AnTran.vb</DependentUpon>
+    </Compile>
+    <Compile Include="File Pencatatan\AnTran.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form1.Designer.vb">
-      <DependentUpon>Form1.vb</DependentUpon>
+    <Compile Include="File Pencatatan\ParentPanel.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form2.Designer.vb">
-      <DependentUpon>Form2.vb</DependentUpon>
+    <Compile Include="File Pencatatan\Form1.Designer.vb">
+      <DependentUpon>ParentPanel.vb</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form2.vb">
+    <Compile Include="File Pencatatan\pencatatan.Designer.vb">
+      <DependentUpon>pencatatan.vb</DependentUpon>
+    </Compile>
+    <Compile Include="File Pencatatan\pencatatan.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Form3.Designer.vb">
@@ -116,6 +123,12 @@
     <Compile Include="Dashboard.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="File Pencatatan\jurnalumum.Designer.vb">
+      <DependentUpon>jurnalumum.vb</DependentUpon>
+    </Compile>
+    <Compile Include="File Pencatatan\jurnalumum.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -134,11 +147,14 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Form1.resx">
-      <DependentUpon>Form1.vb</DependentUpon>
+    <EmbeddedResource Include="File Pencatatan\Form1.resx">
+      <DependentUpon>ParentPanel.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Form2.resx">
-      <DependentUpon>Form2.vb</DependentUpon>
+    <EmbeddedResource Include="File Pencatatan\AnTran.resx">
+      <DependentUpon>AnTran.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="File Pencatatan\pencatatan.resx">
+      <DependentUpon>pencatatan.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form3.resx">
       <DependentUpon>Form3.vb</DependentUpon>
@@ -151,6 +167,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="File Pencatatan\jurnalumum.resx">
+      <DependentUpon>jurnalumum.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
@@ -173,6 +192,18 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\d2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\test4.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\test2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\ui 2.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\a1.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>
