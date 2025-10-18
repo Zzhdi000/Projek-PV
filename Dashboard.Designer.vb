@@ -141,7 +141,7 @@ Partial Class Dashboard
         '
         Me.Label5.AutoSize = True
         Me.Label5.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label5.Location = New System.Drawing.Point(802, 279)
+        Me.Label5.Location = New System.Drawing.Point(771, 284)
         Me.Label5.Name = "Label5"
         Me.Label5.Size = New System.Drawing.Size(62, 20)
         Me.Label5.TabIndex = 16

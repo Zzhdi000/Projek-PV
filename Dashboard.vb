@@ -73,6 +73,11 @@ Public Class Dashboard
         TampilkanData("Pemasukan")
     End Sub
 
+
+<<<<<<< HEAD
+End Class
+
+=======
     Private Sub TampilkanData(jenis As String)
         Chart1.Series.Clear()
 
@@ -166,3 +171,4 @@ Public Class Dashboard
 
 
 End Class
+>>>>>>> 63cd78cfc9d5c9313b18da57ada7206b073c3b8f
