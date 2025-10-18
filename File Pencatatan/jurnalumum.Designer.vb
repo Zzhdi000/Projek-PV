@@ -25,6 +25,7 @@ Partial Class jurnalumum
         Me.Guna2Panel1 = New Guna.UI2.WinForms.Guna2Panel()
         Me.Guna2Button2 = New Guna.UI2.WinForms.Guna2Button()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
+        Me.Label1 = New System.Windows.Forms.Label()
         Me.no = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.tanggal = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.keterangan = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -32,7 +33,6 @@ Partial Class jurnalumum
         Me.nama_akun = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.debit = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.kredit = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.Label1 = New System.Windows.Forms.Label()
         Me.Guna2Panel1.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -71,6 +71,16 @@ Partial Class jurnalumum
         Me.DataGridView1.Size = New System.Drawing.Size(823, 325)
         Me.DataGridView1.TabIndex = 2
         '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 24.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Location = New System.Drawing.Point(332, 9)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(220, 37)
+        Me.Label1.TabIndex = 1
+        Me.Label1.Text = "Jurnal Umum"
+        '
         'no
         '
         Me.no.HeaderText = "No"
@@ -100,7 +110,7 @@ Partial Class jurnalumum
         '
         'debit
         '
-        Me.debit.HeaderText = "Debit"
+        Me.debit.HeaderText = "Debet"
         Me.debit.Name = "debit"
         Me.debit.Width = 150
         '
@@ -109,16 +119,6 @@ Partial Class jurnalumum
         Me.kredit.HeaderText = "Kredit"
         Me.kredit.Name = "kredit"
         Me.kredit.Width = 150
-        '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.Font = New System.Drawing.Font("News706 BT", 24.0!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(332, 9)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(232, 39)
-        Me.Label1.TabIndex = 1
-        Me.Label1.Text = "Jurnal Umum"
         '
         'jurnalumum
         '
@@ -138,6 +138,7 @@ Partial Class jurnalumum
     Friend WithEvents Guna2Panel1 As Guna.UI2.WinForms.Guna2Panel
     Friend WithEvents DataGridView1 As DataGridView
     Friend WithEvents Label1 As Label
+    Friend WithEvents Guna2Button2 As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents no As DataGridViewTextBoxColumn
     Friend WithEvents tanggal As DataGridViewTextBoxColumn
     Friend WithEvents keterangan As DataGridViewTextBoxColumn
@@ -145,5 +146,4 @@ Partial Class jurnalumum
     Friend WithEvents nama_akun As DataGridViewTextBoxColumn
     Friend WithEvents debit As DataGridViewTextBoxColumn
     Friend WithEvents kredit As DataGridViewTextBoxColumn
-    Friend WithEvents Guna2Button2 As Guna.UI2.WinForms.Guna2Button
 End Class

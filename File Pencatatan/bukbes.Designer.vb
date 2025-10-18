@@ -23,13 +23,20 @@ Partial Class bukbes
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.Guna2Panel1 = New Guna.UI2.WinForms.Guna2Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
-        Me.DataGridView1 = New System.Windows.Forms.DataGridView()
-        Me.Guna2Button1 = New Guna.UI2.WinForms.Guna2Button()
-        Me.Label2 = New System.Windows.Forms.Label()
-        Me.RadioButton1 = New System.Windows.Forms.RadioButton()
-        Me.RadioButton2 = New System.Windows.Forms.RadioButton()
         Me.ComboBox1 = New System.Windows.Forms.ComboBox()
+        Me.RadioButton2 = New System.Windows.Forms.RadioButton()
+        Me.RadioButton1 = New System.Windows.Forms.RadioButton()
+        Me.Label2 = New System.Windows.Forms.Label()
+        Me.Guna2Button1 = New Guna.UI2.WinForms.Guna2Button()
+        Me.DataGridView1 = New System.Windows.Forms.DataGridView()
+        Me.Label1 = New System.Windows.Forms.Label()
+        Me.tanggal = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.keterangan = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.referensi = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.debit = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.kredit = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.saldodebit = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.saldokredit = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Guna2Panel1.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -49,24 +56,45 @@ Partial Class bukbes
         Me.Guna2Panel1.Size = New System.Drawing.Size(869, 420)
         Me.Guna2Panel1.TabIndex = 23
         '
-        'Label1
+        'ComboBox1
         '
-        Me.Label1.AutoSize = True
-        Me.Label1.BackColor = System.Drawing.Color.White
-        Me.Label1.Font = New System.Drawing.Font("News706 BT", 21.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(364, 10)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(181, 35)
-        Me.Label1.TabIndex = 0
-        Me.Label1.Text = "Buku Besar"
+        Me.ComboBox1.FormattingEnabled = True
+        Me.ComboBox1.Location = New System.Drawing.Point(33, 132)
+        Me.ComboBox1.Name = "ComboBox1"
+        Me.ComboBox1.Size = New System.Drawing.Size(164, 21)
+        Me.ComboBox1.TabIndex = 6
         '
-        'DataGridView1
+        'RadioButton2
         '
-        Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.DataGridView1.Location = New System.Drawing.Point(220, 63)
-        Me.DataGridView1.Name = "DataGridView1"
-        Me.DataGridView1.Size = New System.Drawing.Size(637, 346)
-        Me.DataGridView1.TabIndex = 1
+        Me.RadioButton2.AutoSize = True
+        Me.RadioButton2.Location = New System.Drawing.Point(115, 98)
+        Me.RadioButton2.Name = "RadioButton2"
+        Me.RadioButton2.Size = New System.Drawing.Size(52, 17)
+        Me.RadioButton2.TabIndex = 5
+        Me.RadioButton2.TabStop = True
+        Me.RadioButton2.Text = "Kredit"
+        Me.RadioButton2.UseVisualStyleBackColor = True
+        '
+        'RadioButton1
+        '
+        Me.RadioButton1.AutoSize = True
+        Me.RadioButton1.Location = New System.Drawing.Point(59, 98)
+        Me.RadioButton1.Name = "RadioButton1"
+        Me.RadioButton1.Size = New System.Drawing.Size(50, 17)
+        Me.RadioButton1.TabIndex = 4
+        Me.RadioButton1.TabStop = True
+        Me.RadioButton1.Text = "Debit"
+        Me.RadioButton1.UseVisualStyleBackColor = True
+        '
+        'Label2
+        '
+        Me.Label2.AutoSize = True
+        Me.Label2.Font = New System.Drawing.Font("Microsoft Sans Serif", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label2.Location = New System.Drawing.Point(29, 63)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(164, 24)
+        Me.Label2.TabIndex = 3
+        Me.Label2.Text = "Pilih Nama Akun"
         '
         'Guna2Button1
         '
@@ -82,45 +110,60 @@ Partial Class bukbes
         Me.Guna2Button1.TabIndex = 2
         Me.Guna2Button1.Text = "Cari"
         '
-        'Label2
+        'DataGridView1
         '
-        Me.Label2.AutoSize = True
-        Me.Label2.Font = New System.Drawing.Font("News706 BT", 14.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label2.Location = New System.Drawing.Point(29, 63)
-        Me.Label2.Name = "Label2"
-        Me.Label2.Size = New System.Drawing.Size(168, 22)
-        Me.Label2.TabIndex = 3
-        Me.Label2.Text = "Pilih Nama Akun"
+        Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
+        Me.DataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.tanggal, Me.keterangan, Me.referensi, Me.debit, Me.kredit, Me.saldodebit, Me.saldokredit})
+        Me.DataGridView1.Location = New System.Drawing.Point(220, 63)
+        Me.DataGridView1.Name = "DataGridView1"
+        Me.DataGridView1.Size = New System.Drawing.Size(637, 346)
+        Me.DataGridView1.TabIndex = 1
         '
-        'RadioButton1
+        'Label1
         '
-        Me.RadioButton1.AutoSize = True
-        Me.RadioButton1.Location = New System.Drawing.Point(59, 98)
-        Me.RadioButton1.Name = "RadioButton1"
-        Me.RadioButton1.Size = New System.Drawing.Size(50, 17)
-        Me.RadioButton1.TabIndex = 4
-        Me.RadioButton1.TabStop = True
-        Me.RadioButton1.Text = "Debit"
-        Me.RadioButton1.UseVisualStyleBackColor = True
+        Me.Label1.AutoSize = True
+        Me.Label1.BackColor = System.Drawing.Color.White
+        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Location = New System.Drawing.Point(364, 10)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(175, 33)
+        Me.Label1.TabIndex = 0
+        Me.Label1.Text = "Buku Besar"
         '
-        'RadioButton2
+        'tanggal
         '
-        Me.RadioButton2.AutoSize = True
-        Me.RadioButton2.Location = New System.Drawing.Point(115, 98)
-        Me.RadioButton2.Name = "RadioButton2"
-        Me.RadioButton2.Size = New System.Drawing.Size(52, 17)
-        Me.RadioButton2.TabIndex = 5
-        Me.RadioButton2.TabStop = True
-        Me.RadioButton2.Text = "Kredit"
-        Me.RadioButton2.UseVisualStyleBackColor = True
+        Me.tanggal.HeaderText = "Tanggal"
+        Me.tanggal.Name = "tanggal"
         '
-        'ComboBox1
+        'keterangan
         '
-        Me.ComboBox1.FormattingEnabled = True
-        Me.ComboBox1.Location = New System.Drawing.Point(33, 132)
-        Me.ComboBox1.Name = "ComboBox1"
-        Me.ComboBox1.Size = New System.Drawing.Size(164, 21)
-        Me.ComboBox1.TabIndex = 6
+        Me.keterangan.HeaderText = "Keterangan"
+        Me.keterangan.Name = "keterangan"
+        '
+        'referensi
+        '
+        Me.referensi.HeaderText = "Referensi Jurnal"
+        Me.referensi.Name = "referensi"
+        '
+        'debit
+        '
+        Me.debit.HeaderText = "Debit"
+        Me.debit.Name = "debit"
+        '
+        'kredit
+        '
+        Me.kredit.HeaderText = "Kredit"
+        Me.kredit.Name = "kredit"
+        '
+        'saldodebit
+        '
+        Me.saldodebit.HeaderText = "Saldo Debit"
+        Me.saldodebit.Name = "saldodebit"
+        '
+        'saldokredit
+        '
+        Me.saldokredit.HeaderText = "SaldoKredit"
+        Me.saldokredit.Name = "saldokredit"
         '
         'bukbes
         '
@@ -145,4 +188,11 @@ Partial Class bukbes
     Friend WithEvents ComboBox1 As ComboBox
     Friend WithEvents RadioButton2 As RadioButton
     Friend WithEvents RadioButton1 As RadioButton
+    Friend WithEvents tanggal As DataGridViewTextBoxColumn
+    Friend WithEvents keterangan As DataGridViewTextBoxColumn
+    Friend WithEvents referensi As DataGridViewTextBoxColumn
+    Friend WithEvents debit As DataGridViewTextBoxColumn
+    Friend WithEvents kredit As DataGridViewTextBoxColumn
+    Friend WithEvents saldodebit As DataGridViewTextBoxColumn
+    Friend WithEvents saldokredit As DataGridViewTextBoxColumn
 End Class
