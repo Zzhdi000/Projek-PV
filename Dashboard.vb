@@ -7,20 +7,41 @@ Public Class Dashboard
     Private dataPemasukan() As Integer = {3200000, 4100000, 3800000, 4600000, 5000000, 4700000, 5200000, 5600000, 6000000, 6300000, 6500000, 7000000}
     Private dataPengeluaran() As Integer = {2200000, 2700000, 2500000, 2900000, 3100000, 3300000, 3500000, 3700000, 3900000, 4100000, 4200000, 4400000}
 
+    ' === Enum untuk menghindari kesalahan ketik string ===
+    Private Enum JenisDataChart
+        Pemasukan
+        Pengeluaran
+    End Enum
+
+    ' === Warna tema tombol terpusat ===
+    Private ReadOnly warnaNonAktif As Color = Color.FromArgb(55, 55, 55)
+    Private ReadOnly warnaHover As Color = Color.FromArgb(80, 80, 80)
+    Private ReadOnly warnaAktifPemasukan As Color = Color.FromArgb(46, 204, 113)
+    Private ReadOnly warnaAktifPengeluaran As Color = Color.FromArgb(200, 60, 60)
+    Private ReadOnly warnaTeksNonAktif As Color = Color.Gainsboro
+    Private ReadOnly warnaTeksAktif As Color = Color.White
+
     Private Sub Dashboard_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         ' === Setup tombol ===
         SetupButtons()
 
-        ' === Ubah warna label ===
+        ' === Ubah warna label (lebih ringkas) ===
         Dim warnaBiruElegan As Color = ColorTranslator.FromHtml("#00A2EA")
-        Label2.ForeColor = Color.White
-        Label3.ForeColor = Color.White
-        Label4.ForeColor = Color.White
+        For Each lbl As Label In {Label2, Label3, Label4}
+            lbl.ForeColor = Color.White
+            lbl.BackColor = warnaBiruElegan
+        Next
 
-        Label2.BackColor = warnaBiruElegan
-        Label3.BackColor = warnaBiruElegan
-        Label4.BackColor = warnaBiruElegan
+        ' === Setup Chart ===
+        SetupChart()
 
+        ' === Default tampil Pemasukan ===
+        TampilkanData(JenisDataChart.Pemasukan)
+        ' Langsung aktifkan tombol Pemasukan saat load
+        UpdateTombolAktif(Guna2Button1)
+    End Sub
+
+    Private Sub SetupChart()
         ' === Bersihkan Chart ===
         Chart1.Series.Clear()
         Chart1.ChartAreas.Clear()
@@ -68,20 +89,12 @@ Public Class Dashboard
         Chart1.BorderlineColor = Color.Transparent
         Chart1.AntiAliasing = AntiAliasingStyles.All
         Chart1.TextAntiAliasingQuality = TextAntiAliasingQuality.High
-
-        ' === Default tampil Pemasukan ===
-        TampilkanData("Pemasukan")
     End Sub
 
-
-<<<<<<< HEAD
-End Class
-
-=======
-    Private Sub TampilkanData(jenis As String)
+    Private Sub TampilkanData(jenis As JenisDataChart)
         Chart1.Series.Clear()
 
-        Dim s As New Series(jenis)
+        Dim s As New Series(jenis.ToString()) ' Menggunakan Enum.ToString() sebagai nama
         With s
             .ChartType = SeriesChartType.SplineArea
             .BorderWidth = 3
@@ -92,33 +105,36 @@ End Class
             .LabelForeColor = Color.White
         End With
 
-        If jenis = "Pemasukan" Then
-            s.Color = Color.FromArgb(180, 0, 255, 128) ' hijau neon transparan
-            s.MarkerColor = Color.Lime
-            For i = 0 To bulan.Length - 1
-                s.Points.AddXY(bulan(i), dataPemasukan(i))
-            Next
-        ElseIf jenis = "Pengeluaran" Then
-            s.Color = Color.FromArgb(180, 255, 80, 80) ' merah lembut transparan
-            s.MarkerColor = Color.FromArgb(255, 120, 120)
-            For i = 0 To bulan.Length - 1
-                s.Points.AddXY(bulan(i), dataPengeluaran(i))
-            Next
+        ' Variabel untuk menampung data dan warna
+        Dim seriColor As Color
+        Dim markerColor As Color
+        Dim dataArray As Integer()
+
+        ' Tentukan data dan warna berdasarkan jenis
+        If jenis = JenisDataChart.Pemasukan Then
+            seriColor = Color.FromArgb(180, 0, 255, 128) ' hijau neon transparan
+            markerColor = Color.Lime
+            dataArray = dataPemasukan
+        ElseIf jenis = JenisDataChart.Pengeluaran Then
+            seriColor = Color.FromArgb(180, 255, 80, 80) ' merah lembut transparan
+            markerColor = Color.FromArgb(255, 120, 120)
+            dataArray = dataPengeluaran
         End If
+
+        ' Terapkan warna
+        s.Color = seriColor
+        s.MarkerColor = markerColor
+
+        ' Isi data (hanya satu loop)
+        For i = 0 To bulan.Length - 1
+            s.Points.AddXY(bulan(i), dataArray(i))
+        Next
 
         Chart1.Series.Add(s)
     End Sub
 
     ' === Tombol Modern ===
     Private Sub SetupButtons()
-        ' === Warna tema ===
-        Dim warnaNonAktif As Color = Color.FromArgb(55, 55, 55)
-        Dim warnaHover As Color = Color.FromArgb(80, 80, 80)
-        Dim warnaAktifPemasukan As Color = Color.FromArgb(46, 204, 113)
-        Dim warnaAktifPengeluaran As Color = Color.FromArgb(200, 60, 60)
-        Dim warnaTeksNonAktif As Color = Color.Gainsboro
-        Dim warnaTeksAktif As Color = Color.White
-
         ' === Terapkan gaya ke semua tombol Guna2 ===
         For Each ctrl As Control In Me.Controls
             If TypeOf ctrl Is Guna.UI2.WinForms.Guna2Button Then
@@ -132,20 +148,25 @@ End Class
                     .BackColor = Color.Transparent
                     .ShadowDecoration.Enabled = False
                     .Cursor = Cursors.Hand
-                    .FillColor = warnaNonAktif
-                    .ForeColor = warnaTeksNonAktif
+                    .FillColor = warnaNonAktif ' Menggunakan variabel terpusat
+                    .ForeColor = warnaTeksNonAktif ' Menggunakan variabel terpusat
                     .Font = New Font("Segoe UI Semibold", 10, FontStyle.Bold)
                 End With
+
+                ' Event Handler untuk Hover (Masuk)
                 AddHandler btn.MouseEnter, Sub(sender, e)
                                                Dim b = CType(sender, Guna.UI2.WinForms.Guna2Button)
+                                               ' Hanya ubah warna jika BUKAN tombol yang sedang aktif
                                                If b.FillColor <> warnaAktifPemasukan AndAlso b.FillColor <> warnaAktifPengeluaran Then
                                                    b.FillColor = warnaHover
                                                    b.ForeColor = Color.White
                                                End If
                                            End Sub
 
+                ' Event Handler untuk Hover (Keluar)
                 AddHandler btn.MouseLeave, Sub(sender, e)
                                                Dim b = CType(sender, Guna.UI2.WinForms.Guna2Button)
+                                               ' Hanya ubah warna jika BUKAN tombol yang sedang aktif
                                                If b.FillColor <> warnaAktifPemasukan AndAlso b.FillColor <> warnaAktifPengeluaran Then
                                                    b.FillColor = warnaNonAktif
                                                    b.ForeColor = warnaTeksNonAktif
@@ -155,20 +176,36 @@ End Class
         Next
     End Sub
 
+    ' === Metode terpusat untuk mengelola status tombol aktif ===
+    Private Sub UpdateTombolAktif(tombolAktif As Guna.UI2.WinForms.Guna2Button)
+        ' 1. Reset semua tombol ke status non-aktif
+        For Each ctrl As Control In Me.Controls
+            If TypeOf ctrl Is Guna.UI2.WinForms.Guna2Button Then
+                Dim btn = CType(ctrl, Guna.UI2.WinForms.Guna2Button)
+                btn.FillColor = warnaNonAktif
+                btn.ForeColor = warnaTeksNonAktif
+            End If
+        Next
+
+        ' 2. Atur warna untuk tombol yang dipilih (aktif)
+        If tombolAktif Is Guna2Button1 Then
+            tombolAktif.FillColor = warnaAktifPemasukan
+        ElseIf tombolAktif Is Guna2Button2 Then
+            tombolAktif.FillColor = warnaAktifPengeluaran
+        End If
+        tombolAktif.ForeColor = warnaTeksAktif
+    End Sub
+
     ' === Klik Tombol Pemasukan ===
     Private Sub Guna2Button1_Click(sender As Object, e As EventArgs) Handles Guna2Button1.Click
-        TampilkanData("Pemasukan")
-        Guna2Button1.FillColor = Color.FromArgb(46, 204, 113)
-        Guna2Button2.FillColor = Color.FromArgb(25, 25, 25) ' Hitam saat nonaktif
+        TampilkanData(JenisDataChart.Pemasukan)
+        UpdateTombolAktif(Guna2Button1)
     End Sub
 
     ' === Klik Tombol Pengeluaran ===
     Private Sub Guna2Button2_Click(sender As Object, e As EventArgs) Handles Guna2Button2.Click
-        TampilkanData("Pengeluaran")
-        Guna2Button2.FillColor = Color.FromArgb(200, 60, 60)
-        Guna2Button1.FillColor = Color.FromArgb(25, 25, 25) ' Hitam saat nonaktif
+        TampilkanData(JenisDataChart.Pengeluaran)
+        UpdateTombolAktif(Guna2Button2)
     End Sub
 
-
 End Class
->>>>>>> 63cd78cfc9d5c9313b18da57ada7206b073c3b8f
