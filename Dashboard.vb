@@ -122,7 +122,7 @@ Public Class Dashboard
                     .AutoRoundedCorners = True
                     .BorderRadius = .Height \ 2
                     .BorderThickness = 0
-                    .Animated = True
+                    '.Animated = True
                     .UseTransparentBackground = True
                     .BackColor = Color.Transparent
                     .ShadowDecoration.Enabled = False

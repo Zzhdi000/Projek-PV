@@ -80,6 +80,30 @@
     <Import Include="System.Threading.Tasks" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FIle Laporan\dekre.Designer.vb">
+      <DependentUpon>dekre.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FIle Laporan\dekre.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FIle Laporan\laru.Designer.vb">
+      <DependentUpon>laru.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FIle Laporan\laru.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FIle Laporan\ner.Designer.vb">
+      <DependentUpon>ner.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FIle Laporan\ner.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FIle Laporan\pemo.Designer.vb">
+      <DependentUpon>pemo.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FIle Laporan\pemo.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="File Pencatatan\AnTran.Designer.vb">
       <DependentUpon>AnTran.vb</DependentUpon>
     </Compile>
@@ -90,6 +114,48 @@
       <DependentUpon>bukbes.vb</DependentUpon>
     </Compile>
     <Compile Include="File Pencatatan\bukbes.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FIle Pengikhitisaran\jupe.Designer.vb">
+      <DependentUpon>jupe.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FIle Pengikhitisaran\jupe.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FIle Pengikhitisaran\kerker.Designer.vb">
+      <DependentUpon>kerker.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FIle Pengikhitisaran\kerker.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FIle Pengikhitisaran\nersal.Designer.vb">
+      <DependentUpon>nersal.vb</DependentUpon>
+    </Compile>
+    <Compile Include="FIle Pengikhitisaran\nersal.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="File Penutup\bbh.Designer.vb">
+      <DependentUpon>bbh.vb</DependentUpon>
+    </Compile>
+    <Compile Include="File Penutup\bbh.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="File Penutup\jupem.Designer.vb">
+      <DependentUpon>jupem.vb</DependentUpon>
+    </Compile>
+    <Compile Include="File Penutup\jupem.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="File Penutup\jupup.Designer.vb">
+      <DependentUpon>jupup.vb</DependentUpon>
+    </Compile>
+    <Compile Include="File Penutup\jupup.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="File Penutup\nsp.Designer.vb">
+      <DependentUpon>nsp.vb</DependentUpon>
+    </Compile>
+    <Compile Include="File Penutup\nsp.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="ParentPanel.vb">
@@ -105,22 +171,22 @@
     <Compile Include="File Pencatatan\pencatatan.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form3.Designer.vb">
-      <DependentUpon>Form3.vb</DependentUpon>
+    <Compile Include="FIle Pengikhitisaran\pengikhitisaran.Designer.vb">
+      <DependentUpon>pengikhitisaran.vb</DependentUpon>
     </Compile>
-    <Compile Include="Form3.vb">
+    <Compile Include="FIle Pengikhitisaran\pengikhitisaran.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form4.Designer.vb">
-      <DependentUpon>Form4.vb</DependentUpon>
+    <Compile Include="FIle Laporan\laporan.Designer.vb">
+      <DependentUpon>laporan.vb</DependentUpon>
     </Compile>
-    <Compile Include="Form4.vb">
+    <Compile Include="FIle Laporan\laporan.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Form5.Designer.vb">
-      <DependentUpon>Form5.vb</DependentUpon>
+    <Compile Include="File Penutup\penutup.Designer.vb">
+      <DependentUpon>penutup.vb</DependentUpon>
     </Compile>
-    <Compile Include="Form5.vb">
+    <Compile Include="File Penutup\penutup.vb">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dashboard.Designer.vb">
@@ -153,8 +219,41 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="FIle Laporan\dekre.resx">
+      <DependentUpon>dekre.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FIle Laporan\laru.resx">
+      <DependentUpon>laru.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FIle Laporan\ner.resx">
+      <DependentUpon>ner.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FIle Laporan\pemo.resx">
+      <DependentUpon>pemo.vb</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="File Pencatatan\bukbes.resx">
       <DependentUpon>bukbes.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FIle Pengikhitisaran\jupe.resx">
+      <DependentUpon>jupe.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FIle Pengikhitisaran\kerker.resx">
+      <DependentUpon>kerker.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FIle Pengikhitisaran\nersal.resx">
+      <DependentUpon>nersal.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="File Penutup\bbh.resx">
+      <DependentUpon>bbh.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="File Penutup\jupem.resx">
+      <DependentUpon>jupem.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="File Penutup\jupup.resx">
+      <DependentUpon>jupup.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="File Penutup\nsp.resx">
+      <DependentUpon>nsp.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Form1.resx">
       <DependentUpon>ParentPanel.vb</DependentUpon>
@@ -165,14 +264,14 @@
     <EmbeddedResource Include="File Pencatatan\pencatatan.resx">
       <DependentUpon>pencatatan.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Form3.resx">
-      <DependentUpon>Form3.vb</DependentUpon>
+    <EmbeddedResource Include="FIle Pengikhitisaran\pengikhitisaran.resx">
+      <DependentUpon>pengikhitisaran.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Form4.resx">
-      <DependentUpon>Form4.vb</DependentUpon>
+    <EmbeddedResource Include="FIle Laporan\laporan.resx">
+      <DependentUpon>laporan.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Form5.resx">
-      <DependentUpon>Form5.vb</DependentUpon>
+    <EmbeddedResource Include="File Penutup\penutup.resx">
+      <DependentUpon>penutup.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Dashboard.resx">
       <DependentUpon>Dashboard.vb</DependentUpon>
@@ -197,9 +296,9 @@
       <LastGenOutput>Settings.Designer.vb</LastGenOutput>
     </None>
     <None Include="App.config" />
-    <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="packages.config" />
     <None Include="Resources\d2.jpg" />
   </ItemGroup>
   <ItemGroup>
@@ -214,5 +313,6 @@
   <ItemGroup>
     <None Include="Resources\a1.jpg" />
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.VisualBasic.targets" />
 </Project>

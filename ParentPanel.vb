@@ -32,15 +32,15 @@ Public Class Form1
     End Sub
 
     Private Sub Guna2Button3_Click(sender As Object, e As EventArgs) Handles Guna2Button3.Click
-        ShowFormInPanel(New Form3)
+        ShowFormInPanel(New pengikhitisaran)
     End Sub
 
     Private Sub Guna2Button4_Click(sender As Object, e As EventArgs) Handles Guna2Button4.Click
-        ShowFormInPanel(New Form4)
+        ShowFormInPanel(New laporan)
     End Sub
 
     Private Sub Guna2Button5_Click(sender As Object, e As EventArgs) Handles Guna2Button5.Click
-        ShowFormInPanel(New Form5)
+        ShowFormInPanel(New penutup)
     End Sub
 
 End Class

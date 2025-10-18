@@ -30,7 +30,7 @@
             With btn
                 .AutoRoundedCorners = True
                 .BorderRadius = .Height \ 2
-                .Animated = True
+                '.Animated = True
                 .Cursor = Cursors.Hand
                 .FillColor = warnaNonAktif
                 .ForeColor = warnaTeksNonAktif
