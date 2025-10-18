@@ -86,10 +86,16 @@
     <Compile Include="File Pencatatan\AnTran.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="File Pencatatan\ParentPanel.vb">
+    <Compile Include="File Pencatatan\bukbes.Designer.vb">
+      <DependentUpon>bukbes.vb</DependentUpon>
+    </Compile>
+    <Compile Include="File Pencatatan\bukbes.vb">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="File Pencatatan\Form1.Designer.vb">
+    <Compile Include="ParentPanel.vb">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.vb">
       <DependentUpon>ParentPanel.vb</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
@@ -147,7 +153,10 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="File Pencatatan\Form1.resx">
+    <EmbeddedResource Include="File Pencatatan\bukbes.resx">
+      <DependentUpon>bukbes.vb</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
       <DependentUpon>ParentPanel.vb</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="File Pencatatan\AnTran.resx">
