@@ -11,6 +11,16 @@ Public Class Dashboard
         ' === Setup tombol ===
         SetupButtons()
 
+        ' === Ubah warna label ===
+        Dim warnaBiruElegan As Color = ColorTranslator.FromHtml("#00A2EA")
+        Label2.ForeColor = Color.White
+        Label3.ForeColor = Color.White
+        Label4.ForeColor = Color.White
+
+        Label2.BackColor = warnaBiruElegan
+        Label3.BackColor = warnaBiruElegan
+        Label4.BackColor = warnaBiruElegan
+
         ' === Bersihkan Chart ===
         Chart1.Series.Clear()
         Chart1.ChartAreas.Clear()
@@ -96,35 +106,48 @@ Public Class Dashboard
 
     ' === Tombol Modern ===
     Private Sub SetupButtons()
-        ' Tombol Pemasukan
-        With Guna2Button1
-            .Text = "Pemasukan"
-            .FillColor = Color.FromArgb(46, 204, 113)
-            .ForeColor = Color.White
-            .Font = New Font("Segoe UI Semibold", 10, FontStyle.Bold)
-            .BorderRadius = 25
-            .Animated = True
-            .BackColor = Color.Transparent
-            .UseTransparentBackground = True
-            .ShadowDecoration.Enabled = False
-            .BorderThickness = 0
-            .Cursor = Cursors.Hand
-        End With
+        ' === Warna tema ===
+        Dim warnaNonAktif As Color = Color.FromArgb(55, 55, 55)
+        Dim warnaHover As Color = Color.FromArgb(80, 80, 80)
+        Dim warnaAktifPemasukan As Color = Color.FromArgb(46, 204, 113)
+        Dim warnaAktifPengeluaran As Color = Color.FromArgb(200, 60, 60)
+        Dim warnaTeksNonAktif As Color = Color.Gainsboro
+        Dim warnaTeksAktif As Color = Color.White
 
-        ' Tombol Pengeluaran
-        With Guna2Button2
-            .Text = "Pengeluaran"
-            .FillColor = Color.FromArgb(25, 25, 25) ' Hitam elegan by default
-            .ForeColor = Color.White
-            .Font = New Font("Segoe UI Semibold", 10, FontStyle.Bold)
-            .BorderRadius = 25
-            .Animated = True
-            .BackColor = Color.Transparent
-            .UseTransparentBackground = True
-            .ShadowDecoration.Enabled = False
-            .BorderThickness = 0
-            .Cursor = Cursors.Hand
-        End With
+        ' === Terapkan gaya ke semua tombol Guna2 ===
+        For Each ctrl As Control In Me.Controls
+            If TypeOf ctrl Is Guna.UI2.WinForms.Guna2Button Then
+                Dim btn = CType(ctrl, Guna.UI2.WinForms.Guna2Button)
+                With btn
+                    .AutoRoundedCorners = True
+                    .BorderRadius = .Height \ 2
+                    .BorderThickness = 0
+                    .Animated = True
+                    .UseTransparentBackground = True
+                    .BackColor = Color.Transparent
+                    .ShadowDecoration.Enabled = False
+                    .Cursor = Cursors.Hand
+                    .FillColor = warnaNonAktif
+                    .ForeColor = warnaTeksNonAktif
+                    .Font = New Font("Segoe UI Semibold", 10, FontStyle.Bold)
+                End With
+                AddHandler btn.MouseEnter, Sub(sender, e)
+                                               Dim b = CType(sender, Guna.UI2.WinForms.Guna2Button)
+                                               If b.FillColor <> warnaAktifPemasukan AndAlso b.FillColor <> warnaAktifPengeluaran Then
+                                                   b.FillColor = warnaHover
+                                                   b.ForeColor = Color.White
+                                               End If
+                                           End Sub
+
+                AddHandler btn.MouseLeave, Sub(sender, e)
+                                               Dim b = CType(sender, Guna.UI2.WinForms.Guna2Button)
+                                               If b.FillColor <> warnaAktifPemasukan AndAlso b.FillColor <> warnaAktifPengeluaran Then
+                                                   b.FillColor = warnaNonAktif
+                                                   b.ForeColor = warnaTeksNonAktif
+                                               End If
+                                           End Sub
+            End If
+        Next
     End Sub
 
     ' === Klik Tombol Pemasukan ===
@@ -140,5 +163,6 @@ Public Class Dashboard
         Guna2Button2.FillColor = Color.FromArgb(200, 60, 60)
         Guna2Button1.FillColor = Color.FromArgb(25, 25, 25) ' Hitam saat nonaktif
     End Sub
+
 
 End Class
