@@ -77,6 +77,16 @@
 
     Private Sub Guna2Button2_Click(sender As Object, e As EventArgs) Handles Guna2Button2.Click
         SetButtonAktif(Guna2Button2)
+        Dim frmAnalisis As Antran = Nothing
+        For Each ctrl As Control In Antran.Controls
+            If TypeOf ctrl Is Antran Then
+                frmAnalisis = CType(ctrl, Antran)
+                Exit For
+            End If
+        Next
+
+        Dim tglHeader As Date = Antran.TanggalInput
+        Dim jurnalumum As New jurnalumum(tglHeader)
         TampilkanForm(jurnalumum)
     End Sub
 

@@ -23,15 +23,16 @@ Partial Class jurnalumum
     <System.Diagnostics.DebuggerStepThrough()>
     Private Sub InitializeComponent()
         Me.Guna2Panel1 = New Guna.UI2.WinForms.Guna2Panel()
+        Me.Guna2Button1 = New Guna.UI2.WinForms.Guna2Button()
         Me.Guna2Button2 = New Guna.UI2.WinForms.Guna2Button()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
         Me.Label1 = New System.Windows.Forms.Label()
         Me.no = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.tanggal = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.keterangan = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.kode_akun = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.nama_akun = New System.Windows.Forms.DataGridViewTextBoxColumn()
-        Me.debit = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.kode_akun = New System.Windows.Forms.DataGridViewComboBoxColumn()
+        Me.nama_akun = New System.Windows.Forms.DataGridViewComboBoxColumn()
+        Me.debet = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.kredit = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.Guna2Panel1.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -40,6 +41,7 @@ Partial Class jurnalumum
         'Guna2Panel1
         '
         Me.Guna2Panel1.BackColor = System.Drawing.SystemColors.ButtonHighlight
+        Me.Guna2Panel1.Controls.Add(Me.Guna2Button1)
         Me.Guna2Panel1.Controls.Add(Me.Guna2Button2)
         Me.Guna2Panel1.Controls.Add(Me.DataGridView1)
         Me.Guna2Panel1.Controls.Add(Me.Label1)
@@ -47,6 +49,20 @@ Partial Class jurnalumum
         Me.Guna2Panel1.Name = "Guna2Panel1"
         Me.Guna2Panel1.Size = New System.Drawing.Size(869, 420)
         Me.Guna2Panel1.TabIndex = 5
+        '
+        'Guna2Button1
+        '
+        Me.Guna2Button1.DisabledState.BorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2Button1.DisabledState.CustomBorderColor = System.Drawing.Color.DarkGray
+        Me.Guna2Button1.DisabledState.FillColor = System.Drawing.Color.FromArgb(CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer), CType(CType(169, Byte), Integer))
+        Me.Guna2Button1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
+        Me.Guna2Button1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
+        Me.Guna2Button1.ForeColor = System.Drawing.Color.White
+        Me.Guna2Button1.Location = New System.Drawing.Point(556, 382)
+        Me.Guna2Button1.Name = "Guna2Button1"
+        Me.Guna2Button1.Size = New System.Drawing.Size(143, 35)
+        Me.Guna2Button1.TabIndex = 5
+        Me.Guna2Button1.Text = "Simpan"
         '
         'Guna2Button2
         '
@@ -65,10 +81,10 @@ Partial Class jurnalumum
         'DataGridView1
         '
         Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
-        Me.DataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.no, Me.tanggal, Me.keterangan, Me.kode_akun, Me.nama_akun, Me.debit, Me.kredit})
-        Me.DataGridView1.Location = New System.Drawing.Point(25, 51)
+        Me.DataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.no, Me.tanggal, Me.keterangan, Me.kode_akun, Me.nama_akun, Me.debet, Me.kredit})
+        Me.DataGridView1.Location = New System.Drawing.Point(57, 51)
         Me.DataGridView1.Name = "DataGridView1"
-        Me.DataGridView1.Size = New System.Drawing.Size(823, 325)
+        Me.DataGridView1.Size = New System.Drawing.Size(769, 325)
         Me.DataGridView1.TabIndex = 2
         '
         'Label1
@@ -96,23 +112,28 @@ Partial Class jurnalumum
         '
         Me.keterangan.HeaderText = "Keterangan"
         Me.keterangan.Name = "keterangan"
-        Me.keterangan.Width = 150
         '
         'kode_akun
         '
         Me.kode_akun.HeaderText = "Kode Akun"
+        Me.kode_akun.Items.AddRange(New Object() {"111", "112", "211", "311", "511"})
         Me.kode_akun.Name = "kode_akun"
+        Me.kode_akun.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.kode_akun.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
         '
         'nama_akun
         '
         Me.nama_akun.HeaderText = "Nama Akun"
+        Me.nama_akun.Items.AddRange(New Object() {"Kas", "Piutang", "Utang Usaha", "Modal", "Beban Gaji"})
         Me.nama_akun.Name = "nama_akun"
+        Me.nama_akun.Resizable = System.Windows.Forms.DataGridViewTriState.[True]
+        Me.nama_akun.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic
         '
-        'debit
+        'debet
         '
-        Me.debit.HeaderText = "Debet"
-        Me.debit.Name = "debit"
-        Me.debit.Width = 150
+        Me.debet.HeaderText = "Debet"
+        Me.debet.Name = "debet"
+        Me.debet.Width = 150
         '
         'kredit
         '
@@ -139,11 +160,12 @@ Partial Class jurnalumum
     Friend WithEvents DataGridView1 As DataGridView
     Friend WithEvents Label1 As Label
     Friend WithEvents Guna2Button2 As Guna.UI2.WinForms.Guna2Button
+    Friend WithEvents Guna2Button1 As Guna.UI2.WinForms.Guna2Button
     Friend WithEvents no As DataGridViewTextBoxColumn
     Friend WithEvents tanggal As DataGridViewTextBoxColumn
     Friend WithEvents keterangan As DataGridViewTextBoxColumn
-    Friend WithEvents kode_akun As DataGridViewTextBoxColumn
-    Friend WithEvents nama_akun As DataGridViewTextBoxColumn
-    Friend WithEvents debit As DataGridViewTextBoxColumn
+    Friend WithEvents kode_akun As DataGridViewComboBoxColumn
+    Friend WithEvents nama_akun As DataGridViewComboBoxColumn
+    Friend WithEvents debet As DataGridViewTextBoxColumn
     Friend WithEvents kredit As DataGridViewTextBoxColumn
 End Class

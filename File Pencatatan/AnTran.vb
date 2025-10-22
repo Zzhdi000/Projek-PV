@@ -2,6 +2,7 @@
 Imports MySql.Data.MySqlClient
 Imports System.Data
 Imports System.Globalization
+Imports Google.Protobuf.WellKnownTypes
 Public Class Antran
 
     ' Pastikan nama kontrol sesuai:
@@ -56,10 +57,7 @@ Public Class Antran
         Using conn As MySqlConnection = koneksiDB.GetConnection()
             ' Ambil data yang relevan: tanggal, keterangan_analisis, bukti, dan nominal
             Dim sqlSelect As String =
-            "SELECT tanggal, analisis_transaksi, bukti_transaksi, total_nilai AS nominal " &
-            "FROM transaksi " &
-            "WHERE tanggal = @tgl " &
-            "ORDER BY id_transaksi DESC" ' Urutkan dari yang terbaru
+            "SELECT id_transaksi, tanggal, analisis_transaksi, bukti_transaksi, total_nilai AS nominal FROM transaksi WHERE tanggal = @tgl ORDER BY id_transaksi DESC"
 
             Try
                 Dim dt As New DataTable()
@@ -142,4 +140,46 @@ Public Class Antran
         ' Muat ulang log setiap kali tanggal diubah
         LoadLogHarian(DateTimePicker1.Value.Date)
     End Sub
+
+    Private Sub Guna2Button2_Click(sender As Object, e As EventArgs) Handles Guna2Button2.Click
+        If DataGridView1.SelectedRows.Count = 0 Then
+            MessageBox.Show("Pilih baris yang ingin dihapus terlebih dahulu.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            Exit Sub
+        End If
+        Dim barisTerpilih As DataGridViewRow = DataGridView1.SelectedRows(0)
+        Dim result As DialogResult = MessageBox.Show("Anda yakin ingin menghapus data transaksi ini secara permanen dari Database?", "Konfirmasi Hapus", MessageBoxButtons.YesNo, MessageBoxIcon.Warning)
+        If result = DialogResult.No Then
+            Exit Sub
+        End If
+        Dim analisis_transaksi As Integer
+        Dim id_transaksi As Integer
+        If barisTerpilih.Cells("id_transaksi") IsNot Nothing AndAlso
+   barisTerpilih.Cells("id_transaksi").Value IsNot Nothing AndAlso
+   Integer.TryParse(barisTerpilih.Cells("id_transaksi").Value.ToString(), id_transaksi) Then
+        Else
+            MessageBox.Show("Gagal mendapatkan ID Transaksi. Pastikan kolom 'id_transaksi' ada di data.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+            Exit Sub
+        End If
+        Using conn As MySqlConnection = koneksiDB.GetConnection()
+            Dim sqlDelete As String = "DELETE FROM transaksi WHERE id_transaksi = @id"
+            Using cmd As New MySqlCommand(sqlDelete, conn)
+                cmd.Parameters.AddWithValue("@id", analisis_transaksi)
+                Try
+                    conn.Open()
+                    cmd.ExecuteNonQuery()
+                    Dim dataRowView As DataRowView = CType(barisTerpilih.DataBoundItem, DataRowView)
+                    dataRowView.Delete() ' Hapus dari DataTable yang terikat
+
+                    MessageBox.Show("Baris transaksi berhasil dihapus dari Database.", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information)
+                Catch ex As Exception
+                    MessageBox.Show("Penghapusan Gagal. Error Database: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                End Try
+            End Using
+        End Using
+    End Sub
+    Public ReadOnly Property TanggalInput() As Date
+        Get
+            Return DateTimePicker1.Value.Date
+        End Get
+    End Property
 End Class

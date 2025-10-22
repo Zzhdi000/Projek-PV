@@ -79,9 +79,9 @@ Partial Class Antran
         Me.Label6.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Label6.Location = New System.Drawing.Point(13, 212)
         Me.Label6.Name = "Label6"
-        Me.Label6.Size = New System.Drawing.Size(92, 20)
+        Me.Label6.Size = New System.Drawing.Size(101, 20)
         Me.Label6.TabIndex = 8
-        Me.Label6.Text = "Total Debet"
+        Me.Label6.Text = "Total Belanja"
         '
         'Label8
         '
