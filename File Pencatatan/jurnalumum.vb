@@ -99,6 +99,7 @@ Public Class jurnalumum
         If DataGridView1.Rows.Count = 1 AndAlso DataGridView1.Rows(0).IsNewRow Then
             ' Asumsi Index Kolom: Tanggal=1, Keterangan=2
             DataGridView1.Rows(0).Cells("Tanggal").Value = tanggalHeader
+            DataGridView1.Rows(0).Cells("Keterangan").Value = ""
         End If
 
     End Sub
@@ -110,6 +111,7 @@ Public Class jurnalumum
             If DataGridView1.Rows(i).IsNewRow = False Then
                 ' Asumsi Index Kolom: Tanggal=1, Keterangan=2
                 DataGridView1.Rows(i).Cells("Tanggal").Value = tanggalHeader
+                DataGridView1.Rows(i).Cells("Keterangan").Value = ""
             End If
         Next
 

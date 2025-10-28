@@ -29,7 +29,6 @@ Partial Class bukbes
         Me.Label2 = New System.Windows.Forms.Label()
         Me.Guna2Button1 = New Guna.UI2.WinForms.Guna2Button()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
-        Me.Label1 = New System.Windows.Forms.Label()
         Me.tanggal = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.keterangan = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.referensi = New System.Windows.Forms.DataGridViewTextBoxColumn()
@@ -37,6 +36,7 @@ Partial Class bukbes
         Me.kredit = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.saldodebit = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.saldokredit = New System.Windows.Forms.DataGridViewTextBoxColumn()
+        Me.Label1 = New System.Windows.Forms.Label()
         Me.Guna2Panel1.SuspendLayout()
         CType(Me.DataGridView1, System.ComponentModel.ISupportInitialize).BeginInit()
         Me.SuspendLayout()
@@ -119,17 +119,6 @@ Partial Class bukbes
         Me.DataGridView1.Size = New System.Drawing.Size(637, 346)
         Me.DataGridView1.TabIndex = 1
         '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.BackColor = System.Drawing.Color.White
-        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(364, 10)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(175, 33)
-        Me.Label1.TabIndex = 0
-        Me.Label1.Text = "Buku Besar"
-        '
         'tanggal
         '
         Me.tanggal.HeaderText = "Tanggal"
@@ -164,6 +153,17 @@ Partial Class bukbes
         '
         Me.saldokredit.HeaderText = "SaldoKredit"
         Me.saldokredit.Name = "saldokredit"
+        '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.BackColor = System.Drawing.Color.White
+        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Location = New System.Drawing.Point(364, 10)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(175, 33)
+        Me.Label1.TabIndex = 0
+        Me.Label1.Text = "Buku Besar"
         '
         'bukbes
         '
