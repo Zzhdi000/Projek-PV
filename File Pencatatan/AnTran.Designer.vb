@@ -83,8 +83,7 @@ Partial Class Antran
         Me.Label6.AutoSize = True
         Me.Label6.BackColor = System.Drawing.SystemColors.ButtonHighlight
         Me.Label6.Font = New System.Drawing.Font("Microsoft Sans Serif", 12.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label6.Location = New System.Drawing.Point(17, 316)
-        Me.Label6.Margin = New System.Windows.Forms.Padding(4, 0, 4, 0)
+        Me.Label6.Location = New System.Drawing.Point(13, 212)
         Me.Label6.Name = "Label6"
         Me.Label6.Size = New System.Drawing.Size(126, 25)
         Me.Label6.TabIndex = 8
@@ -113,8 +112,7 @@ Partial Class Antran
         '
         'TextBox5
         '
-        Me.TextBox5.Location = New System.Drawing.Point(199, 310)
-        Me.TextBox5.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.TextBox5.Location = New System.Drawing.Point(149, 207)
         Me.TextBox5.Name = "TextBox5"
         Me.TextBox5.Size = New System.Drawing.Size(311, 22)
         Me.TextBox5.TabIndex = 15
@@ -135,8 +133,7 @@ Partial Class Antran
         Me.Guna2Button1.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
         Me.Guna2Button1.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.Guna2Button1.ForeColor = System.Drawing.Color.White
-        Me.Guna2Button1.Location = New System.Drawing.Point(265, 415)
-        Me.Guna2Button1.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.Guna2Button1.Location = New System.Drawing.Point(19, 334)
         Me.Guna2Button1.Name = "Guna2Button1"
         Me.Guna2Button1.Size = New System.Drawing.Size(144, 46)
         Me.Guna2Button1.TabIndex = 18
@@ -150,8 +147,7 @@ Partial Class Antran
         Me.Guna2Button2.DisabledState.ForeColor = System.Drawing.Color.FromArgb(CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer), CType(CType(141, Byte), Integer))
         Me.Guna2Button2.Font = New System.Drawing.Font("Segoe UI", 9.0!)
         Me.Guna2Button2.ForeColor = System.Drawing.Color.White
-        Me.Guna2Button2.Location = New System.Drawing.Point(509, 415)
-        Me.Guna2Button2.Margin = New System.Windows.Forms.Padding(4, 4, 4, 4)
+        Me.Guna2Button2.Location = New System.Drawing.Point(273, 335)
         Me.Guna2Button2.Name = "Guna2Button2"
         Me.Guna2Button2.Size = New System.Drawing.Size(144, 46)
         Me.Guna2Button2.TabIndex = 19
