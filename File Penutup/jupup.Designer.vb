@@ -23,8 +23,8 @@ Partial Class jupup
     <System.Diagnostics.DebuggerStepThrough()> _
     Private Sub InitializeComponent()
         Me.Guna2Panel1 = New Guna.UI2.WinForms.Guna2Panel()
-        Me.Label1 = New System.Windows.Forms.Label()
         Me.Guna2Button1 = New Guna.UI2.WinForms.Guna2Button()
+        Me.Label1 = New System.Windows.Forms.Label()
         Me.DataGridView1 = New System.Windows.Forms.DataGridView()
         Me.tanggal = New System.Windows.Forms.DataGridViewTextBoxColumn()
         Me.nomor_akun = New System.Windows.Forms.DataGridViewComboBoxColumn()
@@ -46,17 +46,6 @@ Partial Class jupup
         Me.Guna2Panel1.Size = New System.Drawing.Size(869, 420)
         Me.Guna2Panel1.TabIndex = 24
         '
-        'Label1
-        '
-        Me.Label1.AutoSize = True
-        Me.Label1.BackColor = System.Drawing.Color.White
-        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Label1.Location = New System.Drawing.Point(333, 9)
-        Me.Label1.Name = "Label1"
-        Me.Label1.Size = New System.Drawing.Size(224, 33)
-        Me.Label1.TabIndex = 0
-        Me.Label1.Text = "Jurnal Penutup"
-        '
         'Guna2Button1
         '
         Me.Guna2Button1.DisabledState.BorderColor = System.Drawing.Color.DarkGray
@@ -71,11 +60,22 @@ Partial Class jupup
         Me.Guna2Button1.TabIndex = 26
         Me.Guna2Button1.Text = "Simpan"
         '
+        'Label1
+        '
+        Me.Label1.AutoSize = True
+        Me.Label1.BackColor = System.Drawing.Color.White
+        Me.Label1.Font = New System.Drawing.Font("Microsoft Sans Serif", 21.75!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label1.Location = New System.Drawing.Point(333, 9)
+        Me.Label1.Name = "Label1"
+        Me.Label1.Size = New System.Drawing.Size(224, 33)
+        Me.Label1.TabIndex = 0
+        Me.Label1.Text = "Jurnal Penutup"
+        '
         'DataGridView1
         '
         Me.DataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize
         Me.DataGridView1.Columns.AddRange(New System.Windows.Forms.DataGridViewColumn() {Me.tanggal, Me.nomor_akun, Me.nama_akun, Me.debet, Me.kredit})
-        Me.DataGridView1.Location = New System.Drawing.Point(17, 55)
+        Me.DataGridView1.Location = New System.Drawing.Point(319, 67)
         Me.DataGridView1.Name = "DataGridView1"
         Me.DataGridView1.Size = New System.Drawing.Size(540, 298)
         Me.DataGridView1.TabIndex = 25

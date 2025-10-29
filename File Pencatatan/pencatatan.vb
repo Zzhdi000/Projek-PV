@@ -1,36 +1,36 @@
 ﻿Public Class pencatatan
+    Private frmAnalisisAktif As Antran
 
     ' === Warna tema ===
-    Private ReadOnly warnaAktif As Color = ColorTranslator.FromHtml("#00A2EA") ' biru elegan
-    Private ReadOnly warnaNonAktif As Color = Color.FromArgb(55, 55, 55)       ' abu gelap solid
-    Private ReadOnly warnaHover As Color = ColorTranslator.FromHtml("#33B8FF") ' biru terang saat hover
+    Private ReadOnly warnaAktif As Color = ColorTranslator.FromHtml("#00A2EA")
+    Private ReadOnly warnaNonAktif As Color = Color.FromArgb(55, 55, 55)
+    Private ReadOnly warnaHover As Color = ColorTranslator.FromHtml("#33B8FF")
     Private ReadOnly warnaTeksAktif As Color = Color.White
     Private ReadOnly warnaTeksNonAktif As Color = Color.LightGray
 
     Private Sub pencatatan_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        ' === Warna dasar & transparansi ===
+        ' Warna dasar & transparansi
         Me.BackColor = Color.FromArgb(30, 30, 30)
         Me.TransparencyKey = Me.BackColor
 
         Guna2Panel1.FillColor = Color.Transparent
         Guna2Panel1.BackColor = Color.Transparent
 
-        ' === Setup tombol ===
+        ' Setup tombol
         SetupButtons()
 
-        ' Default aktif tombol pertama
+        ' Default aktif tombol pertama → buka Antran
         SetButtonAktif(Guna2Button1)
-        TampilkanForm(Antran)
+        frmAnalisisAktif = New Antran()
+        TampilkanForm(frmAnalisisAktif)
     End Sub
 
     Private Sub SetupButtons()
         For Each ctrl As Control In Me.Controls.OfType(Of Guna.UI2.WinForms.Guna2Button)
             Dim btn = CType(ctrl, Guna.UI2.WinForms.Guna2Button)
-
             With btn
                 .AutoRoundedCorners = True
                 .BorderRadius = .Height \ 2
-                '.Animated = True
                 .Cursor = Cursors.Hand
                 .FillColor = warnaNonAktif
                 .ForeColor = warnaTeksNonAktif
@@ -39,9 +39,6 @@
                 .HoverState.ForeColor = warnaTeksAktif
                 .PressedColor = Color.FromArgb(70, 70, 70)
             End With
-
-            AddHandler btn.MouseEnter, Sub() btn.Size = New Size(btn.Width + 2, btn.Height + 2)
-            AddHandler btn.MouseLeave, Sub() btn.Size = New Size(btn.Width - 2, btn.Height - 2)
         Next
     End Sub
 
@@ -69,30 +66,22 @@
         frm.Show()
     End Sub
 
-    ' === Tombol navigasi ===
+    ' === Tombol Analisis Transaksi ===
     Private Sub Guna2Button1_Click(sender As Object, e As EventArgs) Handles Guna2Button1.Click
         SetButtonAktif(Guna2Button1)
-        TampilkanForm(Antran)
+        frmAnalisisAktif = New Antran()
+        TampilkanForm(frmAnalisisAktif)
     End Sub
 
+    ' === Tombol Jurnal Umum ===
     Private Sub Guna2Button2_Click(sender As Object, e As EventArgs) Handles Guna2Button2.Click
         SetButtonAktif(Guna2Button2)
-        Dim frmAnalisis As Antran = Nothing
-        For Each ctrl As Control In Antran.Controls
-            If TypeOf ctrl Is Antran Then
-                frmAnalisis = CType(ctrl, Antran)
-                Exit For
-            End If
-        Next
-
-        Dim tglHeader As Date = Antran.TanggalInput
-        Dim jurnalumum As New jurnalumum(tglHeader)
-        TampilkanForm(jurnalumum)
+        TampilkanForm(New jurnalumum())
     End Sub
 
+    ' === Tombol Buku Besar ===
     Private Sub Guna2Button3_Click(sender As Object, e As EventArgs) Handles Guna2Button3.Click
         SetButtonAktif(Guna2Button3)
-        TampilkanForm(bukbes)
+        TampilkanForm(New bukbes())
     End Sub
-
 End Class

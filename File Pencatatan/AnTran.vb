@@ -2,184 +2,170 @@
 Imports MySql.Data.MySqlClient
 Imports System.Data
 Imports System.Globalization
-Imports Google.Protobuf.WellKnownTypes
-Public Class Antran
 
-    ' Pastikan nama kontrol sesuai:
+Public Class Antran
+    ' Komponen di Form:
     ' DateTimePicker1 = Tanggal
-    ' TextBox2 = Keterangan (Analisis)
+    ' ComboBox1 = Jenis (Masuk/Keluar)
+    ' TextBox2 = Keterangan
     ' TextBox7 = Bukti Transaksi
-    ' TextBox5 = Total Debet (Kita gunakan sebagai Nominal Total)
-    ' DataGridView1 = Tabel Log Harian
+    ' TextBox5 = Nominal
+    ' DataGridView1 = Tabel Kas
+    ' Guna2Button1 = Simpan
+    ' Guna2Button2 = Hapus
 
     Private Sub Antran_Load(sender As Object, e As EventArgs) Handles MyBase.Load
-        ' Muat data log saat form pertama kali dibuka
-        LoadLogHarian(DateTimePicker1.Value.Date)
+        ComboBox1.Items.AddRange(New String() {"Masuk", "Keluar"})
+        ComboBox1.SelectedIndex = 0
+        TampilkanKas()
+        TampilkanSaldoAkhir()
     End Sub
 
-    ' ========================================================
-    ' FUNGSI UTILITY & DB ACCESS
-    ' ========================================================
+    ' =====================================
+    ' SIMPAN DATA TRANSAKSI KAS SEKOLAH
+    ' =====================================
+    Private Sub Guna2Button1_Click(sender As Object, e As EventArgs) Handles Guna2Button1.Click
+        bukaDB()
 
-    Private Sub SimpanLogHarian(tanggal As DateTime, keterangan As String, bukti As String, nominal As Decimal)
+        ' --- Ambil saldo terakhir ---
+        Dim saldoTerakhir As Decimal = 0
+        Dim querySaldo As String = "SELECT saldo_akhir FROM kas_sekolah ORDER BY id_kas DESC LIMIT 1"
+        cmd = New MySqlCommand(querySaldo, conn)
+        Dim reader = cmd.ExecuteReader()
+        If reader.Read() Then
+            saldoTerakhir = reader("saldo_akhir")
+        End If
+        reader.Close()
 
-        Using conn As MySqlConnection = koneksiDB.GetConnection()
+        ' --- Ambil nilai dari form ---
+        Dim jenis As String = ComboBox1.Text
+        Dim tanggal As Date = DateTimePicker1.Value.Date
+        Dim keterangan As String = TextBox2.Text
+        Dim bukti As String = TextBox7.Text
+        Dim nominal As Decimal = Val(TextBox5.Text)
+        Dim saldoBaru As Decimal
 
-            ' Catatan: Jika Anda tidak punya kolom 'nominal_total', Anda bisa menggunakan 'total_debet'
-            Dim sqlInsert As String =
-            "INSERT INTO transaksi (tanggal, analisis_transaksi, bukti_transaksi, total_nilai) " &
-            "VALUES (@tgl, @analisis, @bukti, @nominal)"
+        ' --- Hitung saldo baru ---
+        If jenis = "Masuk" Then
+            saldoBaru = saldoTerakhir + nominal
+        Else
+            saldoBaru = saldoTerakhir - nominal
+        End If
 
-            Using cmd As New MySqlCommand(sqlInsert, conn)
-                cmd.Parameters.AddWithValue("@tgl", tanggal.Date)
-                cmd.Parameters.AddWithValue("@analisis", keterangan)
-                cmd.Parameters.AddWithValue("@bukti", bukti)
-                cmd.Parameters.AddWithValue("@nominal", nominal)
+        ' --- Simpan ke database ---
+        Dim query As String = "INSERT INTO kas_sekolah (tanggal, jenis, keterangan, nominal, bukti_transaksi, saldo_akhir)
+                               VALUES (@tgl, @jenis, @ket, @nom, @bukti, @saldo)"
+        cmd = New MySqlCommand(query, conn)
+        cmd.Parameters.AddWithValue("@tgl", tanggal)
+        cmd.Parameters.AddWithValue("@jenis", jenis)
+        cmd.Parameters.AddWithValue("@ket", keterangan)
+        cmd.Parameters.AddWithValue("@nom", nominal)
+        cmd.Parameters.AddWithValue("@bukti", bukti)
+        cmd.Parameters.AddWithValue("@saldo", saldoBaru)
 
-                Try
-                    conn.Open()
-                    cmd.ExecuteNonQuery()
+        cmd.ExecuteNonQuery()
+        MessageBox.Show("Transaksi kas berhasil disimpan!", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information)
 
-                    MessageBox.Show("Catatan Transaksi Harian Berhasil Disimpan.", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information)
-
-                    ' Langsung muat ulang DGV di sebelah kanan
-                    ResetFormInput()
-                    LoadLogHarian(tanggal.Date)
-
-                Catch ex As Exception
-                    MessageBox.Show("Penyimpanan Gagal. Error: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                End Try
-            End Using
-        End Using
+        ' --- Refresh DataGridView ---
+        TampilkanKas()
+        ResetForm()
     End Sub
 
-    Private Sub LoadLogHarian(tanggalFilter As DateTime)
-        Using conn As MySqlConnection = koneksiDB.GetConnection()
-            ' Ambil data yang relevan: tanggal, keterangan_analisis, bukti, dan nominal
-            Dim sqlSelect As String =
-            "SELECT id_transaksi, tanggal, analisis_transaksi, bukti_transaksi, total_nilai AS nominal FROM transaksi WHERE tanggal = @tgl ORDER BY id_transaksi DESC"
+    ' =====================================
+    ' TAMPIL DATA KAS SEKOLAH
+    ' =====================================
+    Private Sub TampilkanKas()
+        bukaDB()
 
+        ' Pastikan koneksi terbuka
+        If conn.State <> ConnectionState.Open Then
             Try
-                Dim dt As New DataTable()
-                Using cmd As New MySqlCommand(sqlSelect, conn)
-                    cmd.Parameters.AddWithValue("@tgl", tanggalFilter.Date)
-
-                    Using adapter As New MySqlDataAdapter(cmd)
-                        conn.Open()
-                        adapter.Fill(dt)
-                    End Using
-                End Using
-
-                DataGridView1.DataSource = dt
-
-                Dim cultureID As New CultureInfo("id-ID")
-
-                ' Opsional: Atur ulang tampilan header kolom DGV
-                If DataGridView1.Columns.Contains("analisis_transaksi") Then
-                    DataGridView1.Columns("analisis_transaksi").HeaderText = "Keterangan Transaksi"
-                End If
-                If DataGridView1.Columns.Contains("bukti_transaksi") Then
-                    DataGridView1.Columns("bukti_transaksi").HeaderText = "Bukti Pembayaran"
-                End If
-                If DataGridView1.Columns.Contains("nominal") Then
-                    DataGridView1.Columns("nominal").HeaderText = "Total Nominal"
-                    DataGridView1.Columns("nominal").DefaultCellStyle.Format = "N0"
-                    DataGridView1.Columns("nominal").DefaultCellStyle.FormatProvider = cultureID
-                    DataGridView1.Columns("nominal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
-                End If
-
+                conn.Open()
             Catch ex As Exception
-                MessageBox.Show("Gagal memuat Log Transaksi: " & ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
+                MessageBox.Show("Koneksi gagal: " & ex.Message)
+                Exit Sub
             End Try
-        End Using
-    End Sub
-
-    Private Sub ResetFormInput()
-        TextBox2.Clear() ' Keterangan
-        TextBox7.Clear() ' Bukti Transaksi
-        TextBox5.Text = "0" ' Nominal Total (Total Debet)
-        TextBox2.Focus()
-    End Sub
-
-    ' ========================================================
-    ' EVENT HANDLER
-    ' ========================================================
-
-    Private Sub Guna2Button1_Click(sender As Object, e As EventArgs) Handles Guna2Button1.Click ' Tombol Simpan
-
-        If String.IsNullOrWhiteSpace(TextBox2.Text) OrElse String.IsNullOrWhiteSpace(TextBox7.Text) Then
-            MessageBox.Show("Keterangan dan Bukti Transaksi wajib diisi.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Warning)
-            Exit Sub
         End If
 
-        ' --- FOKUS: INI ADALAH BAGIAN KRITIS ---
-        Dim cultureID As New CultureInfo("id-ID")
-        Dim nominalTransaksi As Decimal = 0D
-        Dim textToParse As String = TextBox5.Text.Trim()
+        Try
+            Dim da As New MySqlDataAdapter("SELECT * FROM kas_sekolah ORDER BY id_kas DESC", conn)
+            Dim dt As New DataTable
+            da.Fill(dt)
+            DataGridView1.DataSource = dt
 
-
-        ' Opsional: Bersihkan simbol 'Rp' jika pengguna menginputkannya
-        textToParse = textToParse.Replace("Rp", "").Trim()
-
-        ' Gunakan TryParse dengan NumberStyles.Number untuk mengakomodasi titik sebagai pemisah ribuan
-        If Not Decimal.TryParse(textToParse, NumberStyles.Number, cultureID, nominalTransaksi) Then
-            MessageBox.Show("Nominal Transaksi tidak valid. Pastikan format angka benar.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Error)
-            Exit Sub
-        End If
-
-        If nominalTransaksi <= 0 Then
-            MessageBox.Show("Nominal Transaksi harus lebih besar dari nol.", "Validasi", MessageBoxButtons.OK, MessageBoxIcon.Error)
-            Exit Sub
-        End If
-
-        ' Panggil Fungsi Simpan Log Harian
-        SimpanLogHarian(DateTimePicker1.Value, TextBox2.Text, TextBox7.Text, nominalTransaksi)
+            ' Format angka & header
+            Dim cultureID As New CultureInfo("id-ID")
+            If DataGridView1.Columns.Contains("nominal") Then
+                DataGridView1.Columns("nominal").DefaultCellStyle.Format = "N0"
+                DataGridView1.Columns("nominal").DefaultCellStyle.FormatProvider = cultureID
+                DataGridView1.Columns("nominal").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+            End If
+            If DataGridView1.Columns.Contains("saldo_akhir") Then
+                DataGridView1.Columns("saldo_akhir").DefaultCellStyle.Format = "N0"
+                DataGridView1.Columns("saldo_akhir").DefaultCellStyle.FormatProvider = cultureID
+                DataGridView1.Columns("saldo_akhir").DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight
+            End If
+        Catch ex As Exception
+            MessageBox.Show("Error menampilkan data: " & ex.Message)
+        End Try
     End Sub
 
-    Private Sub DateTimePicker1_ValueChanged(sender As Object, e As EventArgs) Handles DateTimePicker1.ValueChanged
-        ' Muat ulang log setiap kali tanggal diubah
-        LoadLogHarian(DateTimePicker1.Value.Date)
-    End Sub
 
+    ' =====================================
+    ' HAPUS DATA
+    ' =====================================
     Private Sub Guna2Button2_Click(sender As Object, e As EventArgs) Handles Guna2Button2.Click
         If DataGridView1.SelectedRows.Count = 0 Then
-            MessageBox.Show("Pilih baris yang ingin dihapus terlebih dahulu.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
+            MessageBox.Show("Pilih baris yang ingin dihapus.", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning)
             Exit Sub
         End If
-        Dim barisTerpilih As DataGridViewRow = DataGridView1.SelectedRows(0)
-        Dim result As DialogResult = MessageBox.Show("Anda yakin ingin menghapus data transaksi ini secara permanen dari Database?", "Konfirmasi Hapus", MessageBoxButtons.YesNo, MessageBoxIcon.Warning)
-        If result = DialogResult.No Then
-            Exit Sub
-        End If
-        Dim analisis_transaksi As Integer
-        Dim id_transaksi As Integer
-        If barisTerpilih.Cells("id_transaksi") IsNot Nothing AndAlso
-   barisTerpilih.Cells("id_transaksi").Value IsNot Nothing AndAlso
-   Integer.TryParse(barisTerpilih.Cells("id_transaksi").Value.ToString(), id_transaksi) Then
-        Else
-            MessageBox.Show("Gagal mendapatkan ID Transaksi. Pastikan kolom 'id_transaksi' ada di data.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
-            Exit Sub
-        End If
-        Using conn As MySqlConnection = koneksiDB.GetConnection()
-            Dim sqlDelete As String = "DELETE FROM transaksi WHERE id_transaksi = @id"
-            Using cmd As New MySqlCommand(sqlDelete, conn)
-                cmd.Parameters.AddWithValue("@id", analisis_transaksi)
-                Try
-                    conn.Open()
-                    cmd.ExecuteNonQuery()
-                    Dim dataRowView As DataRowView = CType(barisTerpilih.DataBoundItem, DataRowView)
-                    dataRowView.Delete() ' Hapus dari DataTable yang terikat
 
-                    MessageBox.Show("Baris transaksi berhasil dihapus dari Database.", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information)
-                Catch ex As Exception
-                    MessageBox.Show("Penghapusan Gagal. Error Database: " & ex.Message, "Error Database", MessageBoxButtons.OK, MessageBoxIcon.Error)
-                End Try
-            End Using
-        End Using
+        Dim idKas As Integer = DataGridView1.SelectedRows(0).Cells("id_kas").Value
+        Dim hasil As DialogResult = MessageBox.Show("Yakin ingin menghapus transaksi ini?", "Konfirmasi", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+        If hasil = DialogResult.No Then Exit Sub
+
+        bukaDB()
+        Dim query As String = "DELETE FROM kas_sekolah WHERE id_kas=@id"
+        cmd = New MySqlCommand(query, conn)
+        cmd.Parameters.AddWithValue("@id", idKas)
+        cmd.ExecuteNonQuery()
+
+        MessageBox.Show("Data kas berhasil dihapus.", "Sukses", MessageBoxButtons.OK, MessageBoxIcon.Information)
+        TampilkanKas()
     End Sub
-    Public ReadOnly Property TanggalInput() As Date
-        Get
-            Return DateTimePicker1.Value.Date
-        End Get
-    End Property
+
+    ' =====================================
+    ' FUNGSI TAMBAHAN
+    ' =====================================
+    Private Sub ResetForm()
+        TextBox2.Clear()
+        TextBox7.Clear()
+        TextBox5.Text = "0"
+        ComboBox1.SelectedIndex = 0
+        DateTimePicker1.Value = Date.Now
+    End Sub
+
+    Private Sub Label5_Click(sender As Object, e As EventArgs) Handles Label5.Click
+        Dim querySaldo As String = "SELECT saldo_akhir FROM kas_sekolah ORDER BY id_kas DESC LIMIT 1"
+        Dim cmdSaldo As New MySqlCommand(querySaldo, conn)
+        Dim saldoTerakhir As Object = cmdSaldo.ExecuteScalar()
+        If saldoTerakhir IsNot Nothing Then
+            Label5.Text = "Saldo Akhir: Rp " & FormatNumber(saldoTerakhir, 0, , , TriState.True)
+        End If
+    End Sub
+    Private Sub TampilkanSaldoAkhir()
+        bukaDB()
+        Dim querySaldo As String = "SELECT saldo_akhir FROM kas_sekolah ORDER BY id_kas DESC LIMIT 1"
+        Dim cmdSaldo As New MySqlCommand(querySaldo, conn)
+        Dim saldoTerakhir As Object = cmdSaldo.ExecuteScalar()
+        If saldoTerakhir IsNot Nothing Then
+            Label5.Text = "Saldo Akhir: Rp " & FormatNumber(saldoTerakhir, 0, , , TriState.True)
+        Else
+            Label5.Text = "Saldo Akhir: Rp 0"
+        End If
+    End Sub
+
+    Private Sub DataGridView1_CellContentClick(sender As Object, e As DataGridViewCellEventArgs) Handles DataGridView1.CellContentClick
+
+    End Sub
 End Class
